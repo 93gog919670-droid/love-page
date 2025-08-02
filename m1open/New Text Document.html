@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I love you Irem</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      font-size: 6vw;
+      color: #333;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    h1 {
+      z-index: 10;
+      position: relative;
+      white-space: nowrap;
+      font-weight: bold;
+      color: red;
+      background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff6666,
+        #ff0000,
+        #ff6666,
+        #ff0000
+      );
+      background-size: 200% 100%;
+      background-position: 0% 0%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        background-position: 0% 0%;
+      }
+      100% {
+        background-position: 200% 0%;
+      }
+    }
+
+    .heart-fall {
+      position: absolute;
+      top: -5vh;
+      color: red;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear 4s;
+      font-size: calc(2vw + 1vh);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>I love you Irem</h1>
+
+  <!-- الصوت -->
+  <audio id="bg-music" src="adore - did i tell u that i miss u (super slowed and echoed) lyric video.mp3" loop></audio>
+
+  <script>
+    // قلوب متساقطة
+    function createFallingHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+      heart.style.fontSize = (20 + Math.random() * 10) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(heart);
+      heart.addEventListener('animationend', () => heart.remove());
+    }
+
+    setInterval(createFallingHeart, 250);
+
+    // تشغيل الصوت بعد أول تفاعل
+    const music = document.getElementById("bg-music");
+    let hasPlayed = false;
+
+    function playMusic() {
+      if (!hasPlayed) {
+        music.play().catch(e => {
+          console.log("المتصفح رفض التشغيل التلقائي، اضغط لتشغيل الصوت.");
+        });
+        hasPlayed = true;
+      }
+    }
+
+    document.addEventListener("click", playMusic);
+    document.addEventListener("touchstart", playMusic); // للهواتف
+  </script>
+</body>
+</html>
